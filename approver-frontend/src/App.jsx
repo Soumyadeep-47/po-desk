@@ -563,9 +563,15 @@ function App() {
                   expandedRequest ===
                   request.id;
 
+                const PENDING_STATUSES = [
+                  "APPROVAL_PENDING",
+                  "ESCALATED"
+                ];
+                
                 const isApprovalPending =
-                  request.status ===
-                  "APPROVAL_PENDING" || "ESCALATED";
+                  PENDING_STATUSES.includes(
+                    request.status
+                  );
 
                 const selectedApprovalStatus =
                   approvalStatus[
